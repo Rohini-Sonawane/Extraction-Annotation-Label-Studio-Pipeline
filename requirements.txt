@@ -1,0 +1,18 @@
+# ---- Laptop: extraction / browse UI (talks to the server over SSH) ----
+streamlit>=1.57
+paramiko>=3.4
+pyyaml
+pandas
+
+# ---- SAM 3 annotation (on the server, or locally with an NVIDIA GPU) ----
+# Install torch first, matching your CUDA (example: CUDA 12.1):
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+ultralytics>=8.3.237      # SAM 3 support starts at 8.3.237
+opencv-python
+numpy
+timm
+ftfy
+pillow
+git+https://github.com/ultralytics/CLIP.git   # text encoder used by SAM 3 prompts
+
+# ---- Label Studio: NOT installed here. On the server: bash server/label_studio.sh install ----

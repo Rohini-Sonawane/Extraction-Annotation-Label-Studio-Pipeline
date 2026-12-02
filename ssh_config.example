@@ -1,0 +1,23 @@
+# Template for ~/.ssh/config on a new laptop (Windows: C:\Users\<you>\.ssh\config).
+# Copy the two blocks into ~/.ssh/config and replace the <PLACEHOLDERS> with the real values,
+# which are kept privately by the team lead (NEVER put them in this repository).
+# The pipeline uses the aliases listed in config.yaml -> ssh_hosts (default: gpu-lan, then gpu).
+
+Host gpu
+    HostName <SERVER_PUBLIC_IP>
+    Port <SERVER_SSH_PORT>
+    User <SERVER_ACCOUNT>
+    IdentityFile ~/.ssh/<YOUR_PRIVATE_KEY>
+    IdentitiesOnly yes
+    ServerAliveInterval 60
+
+Host gpu-lan
+    HostName <SERVER_LOCAL_NETWORK_IP>
+    Port 22
+    User <SERVER_ACCOUNT>
+    IdentityFile ~/.ssh/<YOUR_PRIVATE_KEY>
+    IdentitiesOnly yes
+
+# Key setup (once): ssh-keygen -t ed25519 -f ~/.ssh/<YOUR_PRIVATE_KEY>
+# then add the .pub key to the server account's ~/.ssh/authorized_keys, and run `ssh gpu echo ok`
+# once in a terminal to accept the server's host key.

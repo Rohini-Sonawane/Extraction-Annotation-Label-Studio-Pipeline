@@ -1,0 +1,25 @@
+# Copy to config.yaml (which is NOT committed) and fill in your own values.
+# Used by extract_ui.py. All paths are ON THE GPU SERVER.
+
+ssh_hosts: [gpu-lan, gpu]          # SSH aliases from ~/.ssh/config, tried in this order
+output_root: ~/extractions          # every extraction goes to <output_root>/<output name>/
+step_s: 3                           # default seconds between frames
+batch_size: 50                      # frames per batch folder (= one Label Studio project)
+parallel: 6                         # videos extracted at the same time
+gpu: 1                              # ffmpeg decodes on this GPU only
+protected_paths: []                 # folders the tools must never write to, e.g. [~/other_team_data]
+
+# SAM 3 straight after extraction (UI jobs). Leave off until the review workflow is tested.
+auto_annotate: false
+annotate:
+  python: ~/<sam3_env>/bin/python   # Python environment with ultralytics + SAM 3 on the server
+  model: ~/<models>/sam3.pt         # SAM 3 weights on the server
+  shards: 6                         # SAM 3 processes in parallel
+  prompt_chunk: 7                   # prompts per call: 7 needs a large GPU, 1 fits 8 GB
+  gpu: 1
+  wait_for: "annotate_sam3.py --images"   # wait for any other SAM 3 run to finish first
+
+# Video folders to browse. label = prefix of the default output name: <label>_<sub folders>_<video>
+video_roots:
+  - {label: siteA, path: ~/data/<site_a_videos>}
+  - {label: siteB, path: ~/data/<site_b_videos>}

@@ -1,0 +1,38 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Model weights (3.4 GB, gated): copy sam3.pt in by hand, see README "Rebuild from scratch"
+*.pt
+*.pth
+
+# Data: frames, labels and videos live on the server, never in git
+dataset/
+*.mp4
+*.ts
+*.jpg
+*.jpeg
+*.png
+*.zip
+
+# Logs and run output
+*.log
+runs/
+
+# Secrets: never commit these
+.env
+*.pem
+*.key
+id_*
+ssh_config
+.ssh/
+.accounts.json
+.streamlit/secrets.toml
+*.sqlite3
+*.sqlite3.backup-*
+
+# Local, site-specific settings and editor tasks (real paths, SSH aliases): never committed
+config.yaml
+.vscode/
